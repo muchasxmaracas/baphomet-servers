@@ -12,8 +12,11 @@ resource "hcloud_server" "baphomet-services" {
     name        = "baphomet-services"
     image       = "ubuntu-24.04"
     server_type = "cx33"
-    datacenter  = "hel1-dc14"
+    location  = "hel1"
     user_data = file("cloud-init.yaml")
+    labels = {
+    "provisioner" : "terraform"
+  }
     
     # CRITICAL ADDITION: Explicitly link the SSH key resource
     ssh_keys = [hcloud_ssh_key.main.name] 
