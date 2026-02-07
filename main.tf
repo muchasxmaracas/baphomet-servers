@@ -11,8 +11,8 @@ provider "hcloud" {
 resource "hcloud_server" "baphomet-services" {
     name        = "baphomet-services"
     image       = "ubuntu-24.04"
-    server_type = "cx22"
-    datacenter  = "fsn1-dc14"
+    server_type = "cx33"
+    datacenter  = "hel1-dc14"
     user_data = file("cloud-init.yaml")
     
     # CRITICAL ADDITION: Explicitly link the SSH key resource
